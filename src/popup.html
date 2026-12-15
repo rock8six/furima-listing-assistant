@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>フリマ出品文アシスタント</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>フリマ出品文アシスタント</h1>
+  <p class="sub">タイトル3案（40字以内）と説明文の下書きを作ります</p>
+</header>
+
+<form id="input-form">
+  <label>商品名
+    <input type="text" id="f-name" placeholder="例：デニムジャケット">
+  </label>
+  <label>ブランド
+    <input type="text" id="f-brand" placeholder="例：リーバイス">
+  </label>
+  <label>カテゴリ
+    <input type="text" id="f-category" placeholder="例：ジャケット">
+  </label>
+  <label>状態
+    <select id="f-condition"></select>
+  </label>
+  <div class="row">
+    <label>サイズ
+      <input type="text" id="f-size" placeholder="例：M">
+    </label>
+    <label>色
+      <input type="text" id="f-color" placeholder="例：インディゴ">
+    </label>
+  </div>
+  <label>素材
+    <input type="text" id="f-material" placeholder="例：綿100%">
+  </label>
+  <label>特徴キーワード（カンマ区切り）
+    <input type="text" id="f-keywords" placeholder="例：ヴィンテージ, 古着, 90s">
+  </label>
+  <label>発送方法
+    <input type="text" id="f-shipping" list="shipping-list" placeholder="例：らくらくメルカリ便">
+    <datalist id="shipping-list">
+      <option value="らくらくメルカリ便"></option>
+      <option value="ゆうゆうメルカリ便"></option>
+      <option value="宅急便コンパクト"></option>
+      <option value="レターパックプラス"></option>
+      <option value="普通郵便（定形外）"></option>
+      <option value="ゆうパケット"></option>
+      <option value="クリックポスト"></option>
+    </datalist>
+  </label>
+  <fieldset>
+    <legend>値引き対応</legend>
+    <label class="radio"><input type="radio" name="discount" value="ok"> 相談可</label>
+    <label class="radio"><input type="radio" name="discount" value="ng" checked> 不可</label>
+  </fieldset>
+  <button type="button" id="clear-btn">入力をクリア</button>
+</form>
+
+<section>
+  <h2>タイトル候補</h2>
+  <div id="titles"></div>
+</section>
+
+<section>
+  <h2>説明文</h2>
+  <textarea id="description" rows="14" readonly></textarea>
+  <button type="button" id="copy-desc">説明文をコピー</button>
+  <span id="copied" role="status"></span>
+</section>
+
+<script src="logic.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
